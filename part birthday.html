@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card-container {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            padding-bottom: 60px; /* Extra space for credits */
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            width: 400px;
+            min-height: 500px; /* Made taller for more content */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        /* --- FRONT PAGE --- */
+        #front-view {
+            transition: opacity 0.5s ease;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cover-image {
+            width: 200px;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+            animation: pulse 2s infinite;
+        }
+
+        #open-btn {
+            background: linear-gradient(45deg, #ff9a9e 0%, #ff6b6b 100%);
+            border: none;
+            padding: 15px 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transition: transform 0.2s;
+        }
+
+        #open-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- INSIDE PAGE (Hidden initially) --- */
+        #inside-view {
+            display: none;
+            opacity: 0;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff6b6b;
+            font-size: 2.8rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .cake-img {
+            width: 140px;
+            margin: 10px auto;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* New Message Box Style */
+        .message-box {
+            background: #fff0f0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #555;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* Music Button */
+        .music-control {
+            margin-top: 10px;
+            background: none;
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .music-control:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        /* --- BOTTOM RIGHT CREDITS --- */
+        .credits {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.75rem;
+            color: #999;
+            font-style: italic;
+            background: rgba(255,255,255,0.8);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .credits span {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 1s forwards; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Confetti */
+        .floater {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            animation: riseUp 5s linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes riseUp {
+            0% { bottom: -50px; opacity: 1; transform: rotate(0deg); }
+            100% { bottom: 110vh; opacity: 0; transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        
+        <div id="front-view">
+            <img src="https://i.pinimg.com/236x/e4/b3/05/e4b3052999393732b1b0eabb259871f7.jpg" alt="Gift" class="cover-image">
+            <h2 style="color: #666; font-weight: 400; margin-bottom: 20px;">A Small Gift For Our </h2>
+            <button id="open-btn" onclick="openCard()">Tap to Open 🎁</button>
+        </div>
+
+        <div id="inside-view">
+            <h1>Happy Birthday!</h1>
+            
+            <img src="https://cdn.discordapp.com/attachments/1416474894857932968/1443612562536271942/FB_IMG_1764254337679.jpg?ex=6929b477&is=692862f7&hm=910762f496b52e9dc207116c39e22e6aa3d6abd688ced631ec04b1457bac6aa7&" alt="Cake" class="cake-img">
+            
+            <button class="music-control" onclick="toggleMusic()">🎵 Play Birthday Song</button>
+
+            <div class="message-box">
+                <p><strong>HELLO MEOW,</strong></p>
+                <p>Count your life by smiles, not tears. Count your age by friends, not years. Wishing you a fantastic year ahead!</p>
+            </div>
+        </div>
+
+        <div class="credits">
+            Made with ❤️ by <span>Rezwan[RIZZ]</span>
+        </div>
+
+    </div>
+
+    <audio id="bday-song" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let isPlaying = false;
+        const audio = document.getElementById('bday-song');
+
+        function openCard() {
+            const frontView = document.getElementById('front-view');
+            frontView.style.opacity = '0';
+            
+            setTimeout(() => {
+                frontView.classList.add('hidden');
+                
+                const insideView = document.getElementById('inside-view');
+                insideView.style.display = 'block';
+                insideView.classList.add('fade-in');
+                
+                startCelebration();
+                
+                // Optional: Auto-play music when card opens?
+                // audio.play(); isPlaying = true; 
+            }, 500);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                document.querySelector('.music-control').innerText = "🎵 Play Birthday Song";
+            } else {
+                audio.play();
+                document.querySelector('.music-control').innerText = "⏸ Pause Song";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function startCelebration() {
+            for(let i=0; i<50; i++) {
+                createFloater();
+            }
+            setInterval(createFloater, 300);
+        }
+
+        function createFloater() {
+            const items = ['🎈', '✨', '🎂', '🎁', '🎉', '🍬'];
+            const floater = document.createElement('div');
+            floater.innerText = items[Math.floor(Math.random() * items.length)];
+            floater.classList.add('floater');
+            
+            floater.style.left = Math.random() * 100 + 'vw';
+            floater.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            floater.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            document.body.appendChild(floater);
+            setTimeout(() => { floater.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
